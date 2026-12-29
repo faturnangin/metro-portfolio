@@ -1,0 +1,1278 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Map CSS custom properties into Tailwind v4 theme utilities */
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --color-bg: var(--bg);
+  --color-sunken: var(--sunken);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-tile-deep: var(--tile-deep);
+  --color-tile-hot: var(--tile-hot);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --radius-xs: var(--r-xs);
+  --radius-page: var(--r-page);
+  --radius-float: var(--r-float);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    background-color: var(--bg);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--ink);
+    transition: background-color 220ms ease, color 220ms ease;
+    overflow-x: hidden;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+  }
+}
+
+/* ==========================================================================
+   Metro UI — Reusable Component Classes (Plain HTML & React compatible)
+   ========================================================================== */
+
+/* Typography Helpers */
+.metro-display-xl {
+  font-size: clamp(2.625rem, 1.35rem + 3.6vw, 4.75rem);
+  font-weight: 200;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+}
+
+.metro-display-lg {
+  font-size: clamp(2.125rem, 1.3rem + 2.4vw, 3.75rem);
+  font-weight: 200;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+
+.metro-accent-text {
+  color: var(--accent);
+  font-weight: 240;
+}
+
+.metro-lead {
+  font-size: clamp(1rem, 0.94rem + 0.2vw, 1.125rem);
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+
+.metro-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* Decorative Geometric Background Shapes (Parallax-ready) */
+.metro-canvas-shapes {
+  position: relative;
+  overflow: hidden;
+}
+.metro-canvas-shapes::before,
+.metro-canvas-shapes::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+.metro-canvas-shapes::before {
+  width: 34rem;
+  height: 34rem;
+  top: -8rem;
+  right: 12%;
+  background: var(--shape);
+  border-radius: 0;
+  transform: translate3d(0, calc(var(--scroll-y, 0px) * 0.16), 0);
+}
+.metro-canvas-shapes::after {
+  width: 24rem;
+  height: 24rem;
+  bottom: -6rem;
+  left: -4rem;
+  border: 3.5rem solid var(--shape-2);
+  border-radius: 9999px;
+  transform: translate3d(0, calc(var(--scroll-y, 0px) * -0.14), 0);
+}
+
+/* Smooth scroll-linked parallax utility classes */
+.metro-parallax-slow {
+  will-change: transform;
+  transform: translate3d(0, calc(var(--scroll-y, 0px) * 0.055), 0);
+}
+.metro-parallax-reverse {
+  will-change: transform;
+  transform: translate3d(0, calc(var(--scroll-y, 0px) * -0.06), 0);
+}
+
+@media (max-width: 767px) {
+  .metro-canvas-shapes::before,
+  .metro-canvas-shapes::after {
+    display: none;
+  }
+}
+
+/* Frosted Glass Surface */
+.metro-glass {
+  background: var(--surface-glass);
+  -webkit-backdrop-filter: blur(var(--blur-strength)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--blur-strength)) saturate(var(--glass-saturate));
+  border: 1px solid color-mix(in oklab, var(--line) 75%, transparent);
+}
+
+/* Sticky Frosted Navigation Bar */
+.metro-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 4.5rem;
+  background: var(--nav-glass);
+  -webkit-backdrop-filter: blur(var(--blur-nav)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--blur-nav)) saturate(var(--glass-saturate));
+  border-bottom: 1px solid transparent;
+  transition: border-color 180ms ease, background-color 220ms ease;
+}
+.metro-nav[data-scrolled="true"] {
+  border-bottom-color: var(--line);
+}
+
+/* Buttons */
+.metro-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--r-page);
+  padding: 0.625rem 1.125rem;
+  font-size: 0.90625rem;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 110ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+  user-select: none;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.metro-btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+.metro-btn:disabled,
+.metro-btn[aria-disabled="true"] {
+  opacity: 0.46;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+.metro-btn-primary {
+  background-color: var(--accent);
+  background-image: var(--btn-sheen);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow-btn);
+}
+.metro-btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.metro-btn-secondary {
+  background-color: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: var(--shadow-card);
+}
+.metro-btn-secondary:hover {
+  border-color: var(--line-strong);
+  background-color: var(--sunken);
+}
+
+.metro-btn-ghost {
+  background: transparent;
+  color: var(--ink-2);
+}
+.metro-btn-ghost:hover {
+  background-color: var(--sunken);
+  color: var(--ink);
+}
+
+.metro-btn-danger {
+  background-color: var(--tile-hot);
+  background-image: var(--btn-sheen);
+  color: #ffffff;
+  box-shadow: var(--shadow-btn);
+}
+.metro-btn-danger:hover {
+  filter: brightness(0.94);
+}
+
+.metro-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border-radius: var(--r-page);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.metro-btn-icon:hover {
+  background-color: var(--sunken);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+/* Metro Live Tile */
+.metro-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: var(--r-tile);
+  padding: 1.25rem;
+  overflow: hidden;
+  border: 1px solid transparent;
+  background-image: var(--tile-sheen);
+  box-shadow: var(--shadow-tile);
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms ease, border-color 180ms ease;
+}
+.metro-tile:hover {
+  transform: translateY(-2px);
+}
+[data-depth="flat"] .metro-tile:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+.metro-tile:active {
+  transform: translateY(0) scale(0.992);
+}
+
+.metro-tile-accent {
+  background-color: var(--accent);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.metro-tile-deep {
+  background-color: var(--tile-deep);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.metro-tile-hot {
+  background-color: var(--tile-hot);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.metro-tile-surface {
+  background-color: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: var(--shadow-card);
+}
+.metro-tile-glass {
+  background: var(--surface-glass);
+  color: var(--ink);
+  border-color: color-mix(in oklab, var(--line) 80%, rgba(255, 255, 255, 0.4));
+  -webkit-backdrop-filter: blur(var(--blur-strength)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--blur-strength)) saturate(var(--glass-saturate));
+  box-shadow: var(--shadow-card);
+}
+
+/* Flat 3D subtle top specular line */
+[data-depth="flat3d"] .metro-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--tile-bevel), transparent);
+  pointer-events: none;
+}
+
+/* Cards */
+.metro-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-page);
+  box-shadow: var(--shadow-card);
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 220ms ease;
+}
+
+.metro-approval-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--tile-hot);
+  border-radius: var(--r-page);
+  box-shadow: var(--shadow-card);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.metro-approval-card[data-status="approved"] {
+  border-left-color: var(--ok);
+}
+.metro-approval-card[data-status="held"] {
+  border-left-color: var(--line-strong);
+}
+.metro-approval-card[data-status="cancelled"] {
+  border-left-color: var(--bad);
+  opacity: 0.78;
+}
+
+/* Badges & Keyboard Chips */
+.metro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: var(--r-xs);
+  padding: 0.225rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.metro-badge-hot { background: var(--tile-hot); color: #ffffff; }
+.metro-badge-accent { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-line); }
+.metro-badge-ok { background: var(--ok-bg); color: var(--ok); }
+.metro-badge-warn { background: var(--warn-bg); color: var(--warn); }
+.metro-badge-bad { background: var(--bad-bg); color: var(--bad); }
+.metro-badge-neutral { background: var(--sunken); color: var(--ink-2); border: 1px solid var(--line); }
+
+.metro-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--r-xs);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink-3);
+}
+
+/* Tabs (Metro Underlined) */
+.metro-tabs {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.metro-tabs::-webkit-scrollbar { display: none; }
+
+.metro-tab {
+  position: relative;
+  padding: 0.65rem 0.125rem;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--ink-3);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+.metro-tab:hover {
+  color: var(--ink);
+}
+.metro-tab[aria-selected="true"],
+.metro-tab[data-active="true"] {
+  color: var(--ink);
+  font-weight: 500;
+}
+.metro-tab[aria-selected="true"]::after,
+.metro-tab[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--accent);
+}
+
+/* Inputs & Selects */
+.metro-input,
+.metro-select {
+  width: 100%;
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--r-page);
+  padding: 0.525rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+select.metro-select,
+.metro-select {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  padding-right: 2.25rem;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2359667d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.625rem center;
+  background-size: 15px 15px;
+}
+.metro-select::-ms-expand {
+  display: none;
+}
+.metro-select option {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+[data-theme="dark"] .metro-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a9b6cf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.metro-input:focus,
+.metro-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Square Metro Switch */
+.metro-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 2.5rem;
+  height: 1.375rem;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--line-strong);
+  background: var(--sunken);
+  padding: 2px;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.metro-switch[data-checked="true"],
+.metro-switch[aria-checked="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.metro-switch-thumb {
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 1px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.metro-switch[data-checked="true"] .metro-switch-thumb,
+.metro-switch[aria-checked="true"] .metro-switch-thumb {
+  transform: translateX(1.125rem);
+}
+
+/* Floating Composer / Popover / Modal / Toast */
+.metro-float {
+  background: var(--menu-glass);
+  -webkit-backdrop-filter: blur(var(--blur-strength)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--blur-strength)) saturate(var(--glass-saturate));
+  border: 1px solid var(--line);
+  border-radius: var(--r-float);
+  box-shadow: var(--shadow-overlay);
+}
+
+.metro-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(11, 18, 32, 0.42);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.metro-modal {
+  width: 100%;
+  max-width: 34rem;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-float);
+  box-shadow: var(--shadow-overlay);
+  overflow: hidden;
+}
+
+.metro-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  z-index: 100;
+  background: #10213c;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--r-page);
+  padding: 0.7rem 1.15rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-overlay);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  animation: metro-toast-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes metro-toast-in {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* Accordion */
+.metro-accordion-item {
+  border-bottom: 1px solid var(--line);
+}
+.metro-accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 0;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  font-size: 1.02rem;
+  font-weight: 460;
+  text-align: left;
+  cursor: pointer;
+}
+.metro-accordion-trigger:hover {
+  color: var(--accent);
+}
+
+/* Animated Waveform Bars */
+@keyframes metro-wave {
+  0%, 100% { transform: scaleY(0.42); }
+  50% { transform: scaleY(1); }
+}
+.metro-wave-bar {
+  transform-origin: center;
+  animation: metro-wave 1.5s ease-in-out infinite;
+}
+.metro-wave-paused .metro-wave-bar {
+  animation-play-state: paused;
+}
+
+/* Custom thin scrollbars inside demo workspace */
+.metro-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.metro-scroll::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 3px;
+}
+.metro-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ==========================================================================
+   Extended Component Library Styles (Spinner, Slider, Avatar, Dropdown,
+   Calendar, Collapsible, Carousel, Scroll Area, Checkbox)
+   ========================================================================== */
+
+/* Spinner */
+.metro-spinner {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 9999px;
+  animation: metro-spin 0.7s linear infinite;
+}
+.metro-spinner-sm { width: 0.9rem; height: 0.9rem; border-width: 1.75px; }
+.metro-spinner-lg { width: 2rem; height: 2rem; border-width: 2.5px; }
+
+@keyframes metro-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Metro Range Slider */
+.metro-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 1px;
+  background: var(--line);
+  outline: none;
+  cursor: pointer;
+}
+.metro-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--accent);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+.metro-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+.metro-slider::-moz-range-thumb {
+  width: 14px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--accent);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+}
+
+/* Avatar */
+.metro-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-page);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  border: 1px solid var(--accent-line);
+  overflow: hidden;
+  flex-shrink: 0;
+  user-select: none;
+}
+.metro-avatar-circle {
+  border-radius: 9999px;
+}
+
+/* Dropdown Popover */
+.metro-dropdown {
+  min-width: 13.5rem;
+  background: var(--menu-glass);
+  -webkit-backdrop-filter: blur(var(--blur-strength)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--blur-strength)) saturate(var(--glass-saturate));
+  border: 1px solid var(--line);
+  border-radius: var(--r-float);
+  box-shadow: var(--shadow-overlay);
+  padding: 0.35rem;
+  z-index: 70;
+}
+.metro-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.475rem 0.65rem;
+  border-radius: var(--r-xs);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 460;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.metro-dropdown-item:hover {
+  background: var(--sunken);
+}
+.metro-dropdown-item-danger {
+  color: var(--bad);
+}
+.metro-dropdown-item-danger:hover {
+  background: var(--bad-bg);
+}
+
+/* Sidebar Active Row (Unswitch screenshot style) */
+.metro-nav-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--r-page);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.89rem;
+  font-weight: 450;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.metro-nav-row:hover {
+  background: var(--sunken);
+}
+.metro-nav-row[data-active="true"] {
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 500;
+  box-shadow: var(--shadow-btn);
+}
+.metro-nav-row[data-active="true"] .metro-nav-count {
+  color: rgba(255, 255, 255, 0.82);
+}
+.metro-nav-count {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scroll Area Container */
+.metro-scroll-area {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-page);
+  background: var(--surface);
+}
+
+/* Checkbox & Radio */
+.metro-checkbox,
+.metro-radio {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Calendar Range Highlight */
+.metro-cal-day[data-in-range="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 0;
+}
+
+/* Data Table & Pagination */
+.metro-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-page);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.metro-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+.metro-table thead tr {
+  background: var(--sunken);
+  border-bottom: 1px solid var(--line);
+}
+.metro-table th {
+  padding: 0.7rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.metro-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  vertical-align: middle;
+}
+.metro-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.metro-table tbody tr:hover {
+  background: color-mix(in oklab, var(--sunken) 55%, transparent);
+}
+.metro-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+.metro-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.metro-page-btn:hover:not(:disabled) {
+  background: var(--sunken);
+  border-color: var(--line-strong);
+}
+.metro-page-btn[data-active="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.metro-page-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Calendar Day Cell */
+.metro-cal-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.25rem;
+  border-radius: var(--r-xs);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.metro-cal-day:hover {
+  background: var(--sunken);
+}
+.metro-cal-day[data-selected="true"] {
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+.metro-cal-day[data-today="true"]:not([data-selected="true"]) {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.metro-cal-day[data-muted="true"] {
+  color: var(--ink-3);
+  opacity: 0.55;
+}
+
+/* ==========================================================================
+   Windows Metro Motion System (Fast-out exponential curve)
+   ========================================================================== */
+
+:root {
+  --metro-ease: cubic-bezier(0.1, 0.9, 0.2, 1);
+  --metro-ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Signature Windows 8 / Phone 3D Tilt Press on Tiles & Primary Buttons */
+.metro-tile {
+  transform-style: preserve-3d;
+  transition:
+    transform 220ms var(--metro-ease),
+    box-shadow 220ms var(--metro-ease),
+    border-color 180ms ease;
+}
+.metro-tile:hover {
+  transform: perspective(700px) translateY(-3px) rotateX(1.6deg);
+}
+.metro-tile:active {
+  transform: perspective(700px) translateY(0) scale(0.972) rotateX(2.4deg);
+  transition-duration: 90ms;
+}
+
+.metro-btn:active {
+  transform: perspective(500px) translateY(1px) scale(0.965);
+  transition-duration: 80ms;
+}
+
+/* Page / View Turnstile Entrance (Windows Metro fast-out slide) */
+@keyframes metro-turnstile-in {
+  0% {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.metro-page-enter {
+  animation: metro-turnstile-in 300ms var(--metro-ease);
+}
+
+/* Staggered Tile Entrance (Start screen cascade) */
+@keyframes metro-tile-in {
+  0% {
+    opacity: 0;
+    transform: perspective(700px) translateY(16px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(700px) translateY(0) scale(1);
+  }
+}
+
+.metro-animate-tile {
+  animation: metro-tile-in 480ms var(--metro-ease) both;
+}
+.metro-animate-tile:nth-child(2) { animation-delay: 55ms; }
+.metro-animate-tile:nth-child(3) { animation-delay: 110ms; }
+.metro-animate-tile:nth-child(4) { animation-delay: 165ms; }
+.metro-animate-tile:nth-child(5) { animation-delay: 220ms; }
+.metro-animate-tile:nth-child(6) { animation-delay: 275ms; }
+.metro-animate-tile:nth-child(7) { animation-delay: 330ms; }
+.metro-animate-tile:nth-child(8) { animation-delay: 385ms; }
+.metro-animate-tile:nth-child(9) { animation-delay: 440ms; }
+.metro-animate-tile:nth-child(10) { animation-delay: 495ms; }
+
+/* Live Tile Peek Slide (clean absolute dual-face architecture) */
+.metro-tile-peek {
+  position: relative;
+  overflow: hidden;
+  padding: 0 !important;
+}
+.metro-tile-peek-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 380ms var(--metro-ease);
+}
+.metro-tile-peek-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.metro-tile-peek-face-back {
+  transform: translateY(100%);
+}
+.metro-tile-peek:hover .metro-tile-peek-inner {
+  animation: none !important;
+  transform: translateY(-100%) !important;
+}
+
+/* Authentic Windows 8 Live Tile Auto-Peek (cycles every 6s) */
+@keyframes metro-live-peek {
+  0%, 38% { transform: translateY(0); }
+  48%, 86% { transform: translateY(-100%); }
+  96%, 100% { transform: translateY(0); }
+}
+.metro-tile-live-peek .metro-tile-peek-inner {
+  animation: metro-live-peek 6.5s var(--metro-ease) infinite;
+}
+
+/* Edit Mode Tile Jiggle (Windows Phone / Start screen customize mode) */
+@keyframes metro-jiggle {
+  0%, 100% { transform: rotate(-0.7deg); }
+  50% { transform: rotate(0.7deg); }
+}
+.metro-tile-jiggle {
+  animation: metro-jiggle 280ms ease-in-out infinite;
+}
+
+/* Subtle Attention Glow for Alert/Hot Live Tile */
+@keyframes metro-hot-shimmer {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.09); }
+}
+.metro-tile-pulse {
+  animation: metro-hot-shimmer 2.8s ease-in-out infinite;
+}
+
+/* Subtle Ambient Float for Weather / Accent Icons */
+@keyframes metro-icon-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+.metro-icon-float {
+  animation: metro-icon-float 3.2s ease-in-out infinite;
+}
+
+/* Iconic Windows Metro Sweeping 5-Dot Progress Indicator */
+@keyframes metro-dot-sweep {
+  0% {
+    transform: translateX(-10px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  45% {
+    transform: translateX(72px);
+    opacity: 1;
+  }
+  65% {
+    transform: translateX(120px);
+    opacity: 1;
+  }
+  85% {
+    transform: translateX(165px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(175px);
+    opacity: 0;
+  }
+}
+
+.metro-progress-dots {
+  position: relative;
+  width: 170px;
+  height: 10px;
+  overflow: hidden;
+}
+.metro-progress-dots span {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border-radius: 0;
+  opacity: 0;
+  animation: metro-dot-sweep 2.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+.metro-progress-dots span:nth-child(2) { animation-delay: 0.14s; }
+.metro-progress-dots span:nth-child(3) { animation-delay: 0.28s; }
+.metro-progress-dots span:nth-child(4) { animation-delay: 0.42s; }
+.metro-progress-dots span:nth-child(5) { animation-delay: 0.56s; }
+
+/* Popover / Modal / Dropdown Crisp Entrance */
+@keyframes metro-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.metro-float,
+.metro-dropdown,
+.metro-modal {
+  animation: metro-pop-in 190ms var(--metro-ease);
+}
+
+/* Smooth Sidebar Active Pill Slide */
+.metro-nav-row {
+  transition: background-color 180ms var(--metro-ease), color 150ms ease, transform 120ms var(--metro-ease);
+}
+.metro-nav-row:active {
+  transform: scale(0.98);
+}
+
+/* Respect Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .metro-page-enter,
+  .metro-animate-tile,
+  .metro-float,
+  .metro-dropdown,
+  .metro-modal,
+  .metro-progress-dots span,
+  .metro-wave-bar,
+  .metro-tile-live-peek .metro-tile-peek-inner,
+  .metro-tile-jiggle,
+  .metro-tile-pulse,
+  .metro-icon-float {
+    animation: none !important;
+  }
+  .metro-tile,
+  .metro-btn,
+  .metro-tile-peek-inner,
+  .metro-reveal {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Metro Scroll-Reveal Section Transition */
+.metro-reveal {
+  opacity: 0;
+  transform: perspective(900px) translateY(26px) scale(0.985);
+  transition:
+    opacity 540ms var(--metro-ease),
+    transform 620ms var(--metro-ease);
+  will-change: opacity, transform;
+}
+.metro-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: perspective(900px) translateY(0) scale(1);
+}
+
+/* Thin Metro Scroll Progress Bar under Navbar */
+.metro-scroll-progress {
+  position: fixed;
+  top: 4rem;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  z-index: 55;
+  transform-origin: left center;
+  transition: width 80ms linear;
+  pointer-events: none;
+}
+
+/* Smooth Infinite Metro Marquee (Pause on hover) */
+@keyframes metro-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.metro-marquee {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.metro-marquee-track {
+  display: flex;
+  gap: 0.875rem;
+  width: max-content;
+  animation: metro-marquee-scroll 34s linear infinite;
+}
+
+.metro-marquee:hover .metro-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metro-marquee-track,
+  .metro-flip-auto .metro-flip-inner,
+  .metro-flow-dash {
+    animation: none !important;
+  }
+  .metro-canvas-shapes::before,
+  .metro-canvas-shapes::after,
+  .metro-parallax-slow,
+  .metro-parallax-reverse {
+    transform: none !important;
+  }
+}
+
+/* Animated dashed line for SVG architecture motion graphics */
+@keyframes metro-dash-flow {
+  to { stroke-dashoffset: -36; }
+}
+.metro-flow-dash {
+  animation: metro-dash-flow 1.4s linear infinite;
+}
+
+/* Windows 8 Start Menu 3D Live Tile Flip (rotateX) */
+@keyframes metro-win8-flip-x {
+  0%, 38% { transform: rotateX(0deg); }
+  46%, 84% { transform: rotateX(180deg); }
+  92%, 100% { transform: rotateX(360deg); }
+}
+
+.metro-flip {
+  position: relative;
+  perspective: 1100px;
+  transition: transform 220ms var(--metro-ease);
+}
+
+.metro-flip:hover {
+  transform: translateY(-2px);
+}
+
+.metro-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  will-change: transform;
+  transition: transform 620ms var(--metro-ease);
+}
+
+.metro-flip-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--r-tile);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+/* Prevent .metro-tile:hover rotateX from fighting the 3D flip animation */
+.metro-flip-face.metro-tile,
+.metro-flip-face.metro-tile:hover,
+.metro-flip-face.metro-tile:active {
+  transition: none;
+  transform: rotateX(0deg);
+}
+
+.metro-flip-face.metro-tile.metro-flip-back,
+.metro-flip-face.metro-tile.metro-flip-back:hover,
+.metro-flip-face.metro-tile.metro-flip-back:active {
+  transform: rotateX(180deg);
+}
+
+.metro-flip-back {
+  transform: rotateX(180deg);
+}
+
+.metro-flip-auto .metro-flip-inner {
+  animation: metro-win8-flip-x 9s var(--metro-ease) infinite;
+}
+
+.metro-flip-delay-1 .metro-flip-inner { animation-delay: 0.4s; animation-duration: 9.2s; }
+.metro-flip-delay-2 .metro-flip-inner { animation-delay: 2.1s; animation-duration: 8.6s; }
+.metro-flip-delay-3 .metro-flip-inner { animation-delay: 3.6s; animation-duration: 7.8s; }
+.metro-flip-delay-4 .metro-flip-inner { animation-delay: 5.0s; animation-duration: 8.2s; }
+
+.metro-flip:hover .metro-flip-inner {
+  animation: none !important;
+  transform: rotateX(180deg) !important;
+}
