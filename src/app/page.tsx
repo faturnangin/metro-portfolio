@@ -265,12 +265,16 @@ export default function PortfolioPage() {
   return (
     <div id="top" className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)] pb-24 md:pb-0">
       {/* ---------- Floating Frosted Navbar ---------- */}
-      <div className="sticky top-0 z-50 px-3 sm:px-6 pt-3 pointer-events-none">
+      <div
+        className={`sticky top-0 z-50 pt-3 pointer-events-none transition-all duration-300 ease-out ${
+          scrolled ? 'px-5 sm:px-8' : 'px-3 sm:px-6'
+        }`}
+      >
         <header
-          className={`!relative !top-0 max-w-7xl mx-auto !h-14 sm:!h-15 rounded-[var(--r-float)] border pointer-events-auto overflow-hidden transition-all duration-250 ${
+          className={`!relative !top-0 mx-auto !h-14 sm:!h-15 rounded-[var(--r-float)] border pointer-events-auto overflow-hidden transition-all duration-300 ease-out ${
             scrolled
-              ? 'metro-nav border-[var(--line)]'
-              : 'bg-transparent border-transparent shadow-none backdrop-blur-none'
+              ? 'max-w-[76rem] metro-nav border-[var(--line)]'
+              : 'max-w-7xl bg-transparent border-transparent shadow-none backdrop-blur-none'
           }`}
           style={{ boxShadow: scrolled ? 'var(--shadow-float)' : 'none' }}
           data-scrolled={scrolled}
