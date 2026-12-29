@@ -90,10 +90,11 @@
   color: var(--ink-3);
 }
 
-/* Decorative Geometric Background Shapes (Parallax-ready) */
+/* Decorative Ambient Gradient Orbs (matches metro/ui #start-screen, Parallax-ready) */
 .metro-canvas-shapes {
   position: relative;
   overflow: hidden;
+  isolation: isolate;
 }
 .metro-canvas-shapes::before,
 .metro-canvas-shapes::after {
@@ -101,24 +102,27 @@
   position: absolute;
   pointer-events: none;
   z-index: 0;
+  border-radius: 9999px;
+  filter: blur(64px);
+  -webkit-filter: blur(64px);
   will-change: transform;
 }
 .metro-canvas-shapes::before {
-  width: 34rem;
-  height: 34rem;
-  top: -8rem;
+  width: 24rem;
+  height: 24rem;
+  top: -6rem;
   right: 12%;
-  background: var(--shape);
-  border-radius: 0;
+  background: var(--accent);
+  opacity: 0.3;
   transform: translate3d(0, calc(var(--scroll-y, 0px) * 0.16), 0);
 }
 .metro-canvas-shapes::after {
-  width: 24rem;
-  height: 24rem;
+  width: 22rem;
+  height: 22rem;
   bottom: -6rem;
-  left: -4rem;
-  border: 3.5rem solid var(--shape-2);
-  border-radius: 9999px;
+  left: 6%;
+  background: var(--tile-hot);
+  opacity: 0.22;
   transform: translate3d(0, calc(var(--scroll-y, 0px) * -0.14), 0);
 }
 
@@ -133,9 +137,19 @@
 }
 
 @media (max-width: 767px) {
-  .metro-canvas-shapes::before,
+  .metro-canvas-shapes::before {
+    width: 15rem;
+    height: 15rem;
+    top: -4rem;
+    right: -2rem;
+    opacity: 0.22;
+  }
   .metro-canvas-shapes::after {
-    display: none;
+    width: 14rem;
+    height: 14rem;
+    bottom: -4rem;
+    left: -3rem;
+    opacity: 0.16;
   }
 }
 
@@ -220,6 +234,17 @@
 .metro-btn-ghost:hover {
   background-color: var(--sunken);
   color: var(--ink);
+}
+
+.metro-btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong, var(--line));
+}
+.metro-btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: color-mix(in oklab, var(--accent-soft) 35%, transparent);
 }
 
 .metro-btn-danger {

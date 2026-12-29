@@ -27,7 +27,7 @@ export const PROFILE = {
   experience: '3+ Years',
   email: 'sbfatur@gmail.com',
   github: 'https://github.com/faturnangin',
-  location: 'Indonesia · Remote Friendly',
+  location: 'Bali, Indonesia · Remote Friendly',
   availability: 'Available for projects, hiring & consulting',
   bio: 'Fullstack developer with 3+ years of experience turning real retail & finance business needs into reliable web marketplaces and ERP systems. I combine deep domain understanding with native AI & agentic coding to deliver software that actually fits operations.',
 };

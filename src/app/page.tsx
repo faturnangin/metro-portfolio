@@ -466,7 +466,7 @@ export default function PortfolioPage() {
                 <Mail size={15} />
                 {t.discuss}
               </a>
-              <Link href="/cv" className="metro-btn metro-btn-ghost">
+              <Link href="/cv" className="metro-btn metro-btn-outline">
                 <FileDown size={15} />
                 {t.resume}
               </Link>
